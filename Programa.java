@@ -83,8 +83,16 @@ public class Programa {
                     continue;
                 }
 
+                LocalDate hoje = LocalDate.now();
+                LocalDate devolucao = hoje.plusDays(7);
+
+                emprestimos.add(new Emprestimo(usuarioEscolhido, livroEscolhido, hoje, devolucao));
+                livroEscolhido.setQuantidadeDisponivel(livroEscolhido.getQuantidadeDisponivel() - 1);
+
+                System.out.println("Empréstimo feito! Devolver até: " + devolucao);
+
                 scanner.close();
-                
+
             }
         }
     }
