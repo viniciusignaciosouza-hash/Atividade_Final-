@@ -59,9 +59,33 @@ public class Programa {
                 usuarios.add(new Usuario(nome, matricula, email));
                 System.out.println("Usuário cadastrado com sucesso!!!");
             }
+
+            if (opcao == 3) {
+            
+              } else if (opcao == 3) {
+                if (usuarios.isEmpty() || livros.isEmpty()) {
+                    System.out.println("Cadastre pelo menos 1 usuário e 1 livro antes!");
+                    continue;
+                }
+
+                mostrarUsuarios();
+                System.out.print("Digite o número do usuário: ");
+                int numeroUsuario = scanner.nextInt();
+                Usuario usuarioEscolhido = usuarios.get(numeroUsuario);
+
+                mostrarLivros();
+                System.out.print("Digite o número do livro: ");
+                int numeroLivro = scanner.nextInt();
+                Livro livroEscolhido = livros.get(numeroLivro);
+
+                if (livroEscolhido.getQuantidadeDisponivel() == 0) {
+                    System.out.println("Esse livro está esgotado!");
+                    continue;
+                }
+
+                scanner.close();
+                
             }
-        scanner.close();
-        
         }
     }
 }
