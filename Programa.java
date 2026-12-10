@@ -121,8 +121,29 @@ public class Programa {
         scanner.close();
     }
 
-                scanner.close();
+// --- MÉTODOS AUXILIARES ---
 
+    public static void mostrarUsuarios() {
+        System.out.println("\n--- USUÁRIOS ---");
+        for (int i = 0; i < usuarios.size(); i++) {
+            System.out.println(i + " - " + usuarios.get(i).getNome() + " (Matrícula: " + usuarios.get(i).getMatricula() + ")");
+        }
+    }
+
+    public static void mostrarLivros() {
+        System.out.println("\n--- LIVROS ---");
+        for (int i = 0; i < livros.size(); i++) {
+            Livro livro = livros.get(i);
+            System.out.println(i + " - " + livro.getTitulo() + " | Autor: " + livro.getAutor() + " | Disponíveis: " + livro.getQuantidadeDisponivel());
+        }
+    }
+
+    public static void mostrarEmprestimos() {
+        System.out.println("\n--- EMPRÉSTIMOS EM ABERTO ---");
+        for (int i = 0; i < emprestimos.size(); i++) {
+            Emprestimo emp = emprestimos.get(i);
+            if (emp.getDataDevolucaoReal() == null) {
+                System.out.println(i + " - Livro: " + emp.getLivro().getTitulo() + " | Usuário: " + emp.getUsuario().getNome());
             }
         }
     }
