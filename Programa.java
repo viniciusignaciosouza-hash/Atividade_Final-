@@ -113,6 +113,14 @@ public class Programa {
 
                 System.out.println("Livro devolvido com sucesso!");
 
+                } else if (opcao == 5) {
+                mostrarLivros();
+            }
+        }
+
+        scanner.close();
+    }
+
                 scanner.close();
 
             }
