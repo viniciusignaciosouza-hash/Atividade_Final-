@@ -5,3 +5,49 @@ import model.Livro;
 import model.Emprestimo;
 import model.Usuario;
 
+public class Programa {
+    static ArrayList<Usuario> usuarios = new ArrayList<>();
+    static ArrayList<Livro> livros = new ArrayList<>();
+    static ArrayList<Emprestimo> emprestimos = new ArrayList<>();
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int opcao = 0;
+
+        while (opcao != 6) {
+            System.out.println("\n=== SISTEMA DE BIBLIOTECA ===");
+            System.out.println("1. Cadastrar Livro");
+            System.out.println("2. Cadastrar Usuário");
+            System.out.println("3. Realizar Empréstimo");
+            System.out.println("4. Devolver Livro");
+            System.out.println("5. Listar Livros");
+            System.out.println("6. Sair");
+            System.out.print("Escolha uma opção: ");
+            
+            opcao = scanner.nextInt();
+            scanner.nextLine(); // Limpa o buffer
+
+            if (opcao == 1) {
+                
+                System.out.println("Título \n");
+                String titulo = scanner.nextLine();
+                
+                System.out.println("Autor \n");
+                String autor = scanner.nextLine();
+                
+                System.out.println("ISBN \n");
+                String isbn = scanner.nextLine();
+                
+                System.out.println("Quantidade \n");
+                int quantidadeDisponivel = scanner.nextInt();
+
+                livros.add(new Livro(titulo, autor, isbn, quantidadeDisponivel));
+                System.out.println("Livro cadastrado com  sucesso!!!");
+            
+            }
+            }
+        scanner.close();
+        
+        }
+    }
+}
