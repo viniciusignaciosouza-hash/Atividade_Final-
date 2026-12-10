@@ -44,6 +44,20 @@ public class Programa {
                 livros.add(new Livro(titulo, autor, isbn, quantidadeDisponivel));
                 System.out.println("Livro cadastrado com  sucesso!!!");
             
+            if (opcao == 2) {
+                System.out.println("CADASTRAR USUÁRIO \n");
+                
+                System.out.println("Nome \n");
+                String nome = scanner.nextLine();
+
+                System.out.println("Matrícula");
+                String matricula = scanner.nextLine();
+
+                System.out.println("E-mail");
+                String email = scanner.nextLine();
+             
+                usuarios.add(new Usuario(nome, matricula, email));
+                System.out.println("Usuário cadastrado com sucesso!!!");
             }
             }
         scanner.close();
