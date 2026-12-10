@@ -91,6 +91,28 @@ public class Programa {
 
                 System.out.println("Empréstimo feito! Devolver até: " + devolucao);
 
+                } else if (opcao == 4) {
+                if (emprestimos.isEmpty()) {
+                    System.out.println("Nenhum empréstimo registrado!");
+                    continue;
+                }
+
+                mostrarEmprestimos();
+                System.out.print("Digite o número do empréstimo para devolver: ");
+                int numeroEmprestimo = scanner.nextInt();
+                Emprestimo emprestimoEscolhido = emprestimos.get(numeroEmprestimo);
+
+                if (emprestimoEscolhido.getDataDevolucaoReal() != null) {
+                    System.out.println("Esse livro já foi devolvido!");
+                    continue;
+                }
+
+                emprestimoEscolhido.setDataDevolucaoReal(LocalDate.now());
+                Livro livroDevolvido = emprestimoEscolhido.getLivro();
+                livroDevolvido.setQuantidadeDisponivel(livroDevolvido.getQuantidadeDisponivel() + 1);
+
+                System.out.println("Livro devolvido com sucesso!");
+
                 scanner.close();
 
             }
