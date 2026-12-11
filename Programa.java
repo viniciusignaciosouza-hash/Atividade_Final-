@@ -23,46 +23,43 @@ public class Programa {
             System.out.println("5. Listar Livros");
             System.out.println("6. Sair");
             System.out.print("Escolha uma opção: ");
-            
+
             opcao = scanner.nextInt();
-            scanner.nextLine(); // Limpa o buffer
+            scanner.nextLine(); 
 
             if (opcao == 1) {
-                
-                System.out.println("Título \n");
+                System.out.println("\n--- CADASTRAR LIVRO ---");
+                System.out.print("Título: ");
                 String titulo = scanner.nextLine();
-                
-                System.out.println("Autor \n");
+
+                System.out.print("Autor: ");
                 String autor = scanner.nextLine();
-                
-                System.out.println("ISBN \n");
+
+                System.out.print("ISBN: ");
                 String isbn = scanner.nextLine();
-                
-                System.out.println("Quantidade \n");
+
+                System.out.print("Quantidade: ");
                 int quantidadeDisponivel = scanner.nextInt();
+                scanner.nextLine();
 
                 livros.add(new Livro(titulo, autor, isbn, quantidadeDisponivel));
-                System.out.println("Livro cadastrado com  sucesso!!!");
-            
-            if (opcao == 2) {
-                System.out.println("CADASTRAR USUÁRIO \n");
-                
-                System.out.println("Nome \n");
+                System.out.println("Livro cadastrado com sucesso!!!");
+
+            } else if (opcao == 2) {
+                System.out.println("\n--- CADASTRAR USUÁRIO ---");
+                System.out.print("Nome: ");
                 String nome = scanner.nextLine();
 
-                System.out.println("Matrícula");
+                System.out.print("Matrícula: ");
                 String matricula = scanner.nextLine();
 
-                System.out.println("E-mail");
+                System.out.print("E-mail: ");
                 String email = scanner.nextLine();
-             
+
                 usuarios.add(new Usuario(nome, matricula, email));
                 System.out.println("Usuário cadastrado com sucesso!!!");
-            }
 
-            if (opcao == 3) {
-            
-              } else if (opcao == 3) {
+            } else if (opcao == 3) {
                 if (usuarios.isEmpty() || livros.isEmpty()) {
                     System.out.println("Cadastre pelo menos 1 usuário e 1 livro antes!");
                     continue;
@@ -71,11 +68,23 @@ public class Programa {
                 mostrarUsuarios();
                 System.out.print("Digite o número do usuário: ");
                 int numeroUsuario = scanner.nextInt();
+                scanner.nextLine();
+
+                if (numeroUsuario < 0 || numeroUsuario >= usuarios.size()) {
+                    System.out.println("Usuário inválido!");
+                    continue;
+                }
                 Usuario usuarioEscolhido = usuarios.get(numeroUsuario);
 
                 mostrarLivros();
                 System.out.print("Digite o número do livro: ");
                 int numeroLivro = scanner.nextInt();
+                scanner.nextLine();
+
+                if (numeroLivro < 0 || numeroLivro >= livros.size()) {
+                    System.out.println("Livro inválido!");
+                    continue;
+                }
                 Livro livroEscolhido = livros.get(numeroLivro);
 
                 if (livroEscolhido.getQuantidadeDisponivel() == 0) {
@@ -91,7 +100,7 @@ public class Programa {
 
                 System.out.println("Empréstimo feito! Devolver até: " + devolucao);
 
-                } else if (opcao == 4) {
+            } else if (opcao == 4) {
                 if (emprestimos.isEmpty()) {
                     System.out.println("Nenhum empréstimo registrado!");
                     continue;
@@ -100,6 +109,12 @@ public class Programa {
                 mostrarEmprestimos();
                 System.out.print("Digite o número do empréstimo para devolver: ");
                 int numeroEmprestimo = scanner.nextInt();
+                scanner.nextLine();
+
+                if (numeroEmprestimo < 0 || numeroEmprestimo >= emprestimos.size()) {
+                    System.out.println("Empréstimo inválido!");
+                    continue;
+                }
                 Emprestimo emprestimoEscolhido = emprestimos.get(numeroEmprestimo);
 
                 if (emprestimoEscolhido.getDataDevolucaoReal() != null) {
@@ -113,15 +128,18 @@ public class Programa {
 
                 System.out.println("Livro devolvido com sucesso!");
 
-                } else if (opcao == 5) {
+            } else if (opcao == 5) {
                 mostrarLivros();
+
+            } else if (opcao == 6) {
+                System.out.println("Encerrando o sistema...");
+
+            } else {
+                System.out.println("Opção inválida! Tente novamente.");
             }
         }
-
         scanner.close();
     }
-
-// --- MÉTODOS AUXILIARES ---
 
     public static void mostrarUsuarios() {
         System.out.println("\n--- USUÁRIOS ---");
