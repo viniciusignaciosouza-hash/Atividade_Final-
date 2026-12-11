@@ -1,11 +1,11 @@
 package model;
 
 public class Livro {
-    public int id;
-    public String titulo;
-    public String autor;
-    public String isbn;
-    public int quantidadeDisponivel;
+    private int id;
+    private String titulo;
+    private String autor;
+    private String isbn;
+    private int quantidadeDisponivel;
 
     public Livro() {
     }
@@ -17,11 +17,19 @@ public class Livro {
         this.quantidadeDisponivel = quantidadeDisponivel;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getTitulo() {
         return titulo;
     }
 
-    public void settitulo(String titulo) {
+    public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
 
@@ -33,7 +41,7 @@ public class Livro {
         this.autor = autor;
     }
 
-    public String getIsbne() {
+    public String getIsbn() {
         return isbn;
     }
 
@@ -41,11 +49,11 @@ public class Livro {
         this.isbn = isbn;
     }
 
-    public int getquantidadeDisponivel() {
+    public int getQuantidadeDisponivel() {
         return quantidadeDisponivel;
     }
 
-    public void setquantidadeDisponivel (int quantidadeDisponivel) {
+    public void setQuantidadeDisponivel(int quantidadeDisponivel) {
         this.quantidadeDisponivel = quantidadeDisponivel;
     }
 }
