@@ -1,10 +1,10 @@
 package model;
 
 public class Usuario {
-    public int id;
-    public String nome;
-    public String matricula;
-    public String email;
+    private int id;
+    private String nome;
+    private String matricula;
+    private String email;
 
     public Usuario() {
     }
@@ -13,6 +13,14 @@ public class Usuario {
         this.nome = nome;
         this.matricula = matricula;
         this.email = email;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNome() {
